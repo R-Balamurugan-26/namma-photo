@@ -102,7 +102,7 @@ joinH:'Unga paadhi waiting',joinA:'Friend left paadhi eduthaachu. Adhe 4 pose ne
 bad:'Idhu Namma Photo strip illa. Friend anuppina image-a crop pannaama select pannunga.',full:'Idhu mudinja strip. Paadhi mattum irukkura image venum.',
 finH:'Strip ready',finA:'Friend phone-kkum poiduchu.',finB:'Friend-kkum anuppunga.',shareFin:'Share pannu',saveFin:'Save',fresh:'Pudhu strip',
 empty:'Friend',half:'Innoru paadhi unga kitta',shareTxt:'En paadhi ready! Un paadhi-a inga edu: ',finTxt:'Namma photo!',
-snd:'Sound',sFx:'Camera sound',sBg:'Background music',songOurs:'Namma tune',songPick:'En phone paattu podu',songReset:'Namma tune-e podhum',songNote:'Neenga select panra paattu unga phone-la mattum odum.',songBad:'Indha file play aagala',close:'Close',
+snd:'Sound',sFx:'Camera sound',sBg:'Background music',songOurs:'Aasamalli · Saurav Srisan, Tanisha Gnanavel',songPick:'En phone paattu podu',songReset:'Aasamalli-ye podhum',songNote:'Neenga select panra paattu unga phone-la mattum odum.',songBad:'Indha file play aagala',close:'Close',
 poses:[['Paadhi heart','Kai-a kodu pakkam neettunga'],['Perusa siri','Pallu theriyanum'],['Comedy face','Evlo mosamo avlo nalladhu'],['High five','Kai-a kodu mela vainga']]},
 en:{h1:'Two cities.\nOne photo.',lead:'You take one half, your friend takes the other. 4 poses, one strip.',start:'Start',resume:'Open my earlier half',have:'I have an image from my friend',priv:'Photos stay on your two phones only.',ready:'Tap to take photos',
 camH:'Camera did\nnot open',camP:'Tap "Allow" when asked for the camera. If this page opened inside WhatsApp or Instagram, open it in Chrome or Safari.',camTry:'Try again',camPick:'Use 4 photos from gallery',
@@ -112,7 +112,7 @@ joinH:'Your half is waiting',joinA:'Your friend took the left half. Do the same 
 bad:'This is not a Namma Photo strip. Choose the image your friend sent, uncropped.',full:'This strip is finished. Choose the one with only one half.',
 finH:'Your strip is ready',finA:'Your friend has it too.',finB:'Send it to your friend too.',shareFin:'Share',saveFin:'Save',fresh:'New strip',
 empty:'Friend',half:'You have the other half',shareTxt:'My half is ready! Take yours here: ',finTxt:'Our photo!',
-snd:'Sound',sFx:'Camera sounds',sBg:'Background music',songOurs:'Namma tune',songPick:'Use a song from my phone',songReset:'Back to Namma tune',songNote:'A song you choose plays only on your phone.',songBad:'This file does not play',close:'Close',
+snd:'Sound',sFx:'Camera sounds',sBg:'Background music',songOurs:'Aasamalli · Saurav Srisan, Tanisha Gnanavel',songPick:'Use a song from my phone',songReset:'Back to Aasamalli',songNote:'A song you choose plays only on your phone.',songBad:'This file does not play',close:'Close',
 poses:[['Half a heart','Reach to the line'],['Big smile','Show your teeth'],['Silly face','The worse the better'],['High five','Palm on the line']]}};
 const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -156,8 +156,8 @@ function fx(k,v=1,after=0){if(!ac||!music||!BUF[k])return;const n=ac.createBuffe
 // background music: low, and lower still while the camera is counting and clicking
 const LEVEL=.34;function level(v,s=.5){if(muG){muG.gain.cancelScheduledValues(ac.currentTime);muG.gain.setTargetAtTime(v,ac.currentTime,s)}}
 const duck=on=>level(mu?LEVEL*(on?.4:1):0,.25);
-function song(){if(!ac)return;if(!bg){bg=new Audio;bg.loop=true;bg.preload='auto';bg.src=own?URL.createObjectURL(own.blob):'music.mp3';bgNode=ac.createMediaElementSource(bg);bgNode.connect(muG)}if(mu&&!document.hidden){if(bg.paused)bg.play().catch(()=>{});duck(screen==='shoot'&&$('ready').hidden)}else{level(0,.05);bg.pause()}}
-function setSong(o){own=o;if(bg){bg.pause();if(bg.src.startsWith('blob:'))URL.revokeObjectURL(bg.src);bg.src=o?URL.createObjectURL(o.blob):'music.mp3'}sheet();if(ac)song()}
+function song(){if(!ac)return;if(!bg){bg=new Audio;bg.loop=true;bg.preload='auto';bg.src=own?URL.createObjectURL(own.blob):'music.mp3?v=2';bgNode=ac.createMediaElementSource(bg);bgNode.connect(muG)}if(mu&&!document.hidden){if(bg.paused)bg.play().catch(()=>{});duck(screen==='shoot'&&$('ready').hidden)}else{level(0,.05);bg.pause()}}
+function setSong(o){own=o;if(bg){bg.pause();if(bg.src.startsWith('blob:'))URL.revokeObjectURL(bg.src);bg.src=o?URL.createObjectURL(o.blob):'music.mp3?v=2'}sheet();if(ac)song()}
 const tick=()=>fx('tick'),click=()=>fx('shutter'),printed=i=>fx(i===4?'cut':'feed');
 // keep the screen on while posing or waiting
 let lock=null,want=false;const awake=async on=>{want=on;try{if(on&&!lock&&navigator.wakeLock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock)await lock.release()}catch(e){}};
